@@ -2,9 +2,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Travel Planner", page_icon="✈️")
 
-# -------------------------
-# スタイル（旅行手帳風）
-# -------------------------
+# 見た目を調整
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap');
@@ -104,9 +102,7 @@ icon_select = {
     "その他": "📌"
 }
 
-# -------------------------
 # 初期化
-# -------------------------
 if "travels" not in st.session_state:
     st.session_state.travels = {}
 
@@ -114,9 +110,7 @@ if "current_travel" not in st.session_state:
     st.session_state.current_travel = None
 
 
-# -------------------------
-# サイドバー：旅行追加
-# -------------------------
+# サイドバー
 st.sidebar.markdown("## 🔅 旅行一覧")
 
 with st.sidebar.form("create_new_travel_form"):
@@ -136,9 +130,7 @@ with st.sidebar.form("create_new_travel_form"):
 
 st.sidebar.markdown("---")
 
-# -------------------------
 # サイドバー：旅行一覧ボタン
-# -------------------------
 for travel_name in list(st.session_state.travels.keys()):
     col1, col2 = st.sidebar.columns([3, 1])
     with col1:
@@ -153,18 +145,14 @@ for travel_name in list(st.session_state.travels.keys()):
             st.rerun()
 
 
-# -------------------------
 # 旅行が選ばれていないとき
-# -------------------------
 if st.session_state.current_travel is None:
     st.markdown("## ✈️ Travel Planner")
     st.info("サイドバーから旅行を選択するか、新しい旅行を作成してください")
     st.stop()
 
 
-# -------------------------
 # 選択中の旅行データ
-# -------------------------
 travel = st.session_state.travels[st.session_state.current_travel]
 
 st.markdown(f"## 📋 {st.session_state.current_travel}")
@@ -180,9 +168,7 @@ if travel["plan_count"] == 0:
     st.stop()
 
 
-# -------------------------
 # プラン表示
-# -------------------------
 cols = st.columns(travel["plan_count"])
 
 for idx in range(1, travel["plan_count"] + 1):
